@@ -1,3 +1,4 @@
+import BookingForm from "./BookingForm";
 export default function Home() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
@@ -440,7 +441,11 @@ export default function Home() {
         </div>
 
       </section>      {/* ===== КОНТАКТЫ ===== */}
-
+<section id="booking" className="bg-sky-50 py-20">
+  <div className="max-w-6xl mx-auto px-6">
+    <BookingForm />
+  </div>
+</section>
       <section id="contacts" className="bg-sky-800 text-white py-20">
 
         <div className="max-w-5xl mx-auto px-6 text-center">
