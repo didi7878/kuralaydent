@@ -269,7 +269,7 @@ export default function Home() {
   className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition"
 >
   <img
-    src="/certifikate/ortokraniodontiya.jpg"
+    src="/certifikate/certificate-1.jpeg"
     alt="Ортокраниодонтия"
     className="w-full h-72 object-contain bg-gray-50"
   />
@@ -285,7 +285,7 @@ export default function Home() {
   className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition"
 >
   <img
-    src="/certifikate/implantology.jpg"
+    src="/certifikate/certificate-2.jpeg"
     alt="Имплантология"
     className="w-full h-72 object-contain bg-gray-50"
   />
@@ -301,7 +301,7 @@ export default function Home() {
   className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition"
 >
   <img
-    src="/certifikate/umc.jpg"
+    src="/certifikate/certificate-3.jpeg"
     alt="Обучение в UMC"
     className="w-full h-72 object-contain bg-gray-50"
   />
