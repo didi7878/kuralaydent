@@ -19,7 +19,7 @@ export default function Home() {
               </h1>
 
               <p className="text-sm text-gray-500">
-                Стоматолог-хирург • Ортопед
+                Врач-стоматолог • Челюстно-лицевой хирург • Ортопед
               </p>
             </div>
 
@@ -63,7 +63,7 @@ export default function Home() {
             </h2>
 
             <p className="text-2xl mb-8">
-              Стоматолог-хирург • Ортопед
+              Врач-стоматолог • Челюстно-лицевой хирург • Ортопед
             </p>
 
             <p className="text-lg leading-8 mb-10">
@@ -122,13 +122,38 @@ export default function Home() {
 
         <div className="max-w-5xl mx-auto px-6">
 
-          <h2 className="text-4xl font-bold text-center mb-10">
+          <h2 className="text-4xl font-bold text-center mb-10">{/* ===== ОНЛАЙН-КОНСУЛЬТАЦИЯ ===== */}
+
+<section className="py-20 bg-sky-50">
+  <div className="max-w-5xl mx-auto px-6 text-center">
+
+    <h2 className="text-4xl font-bold mb-6 text-sky-800">
+      Онлайн-консультация
+    </h2>
+
+    <p className="text-lg leading-8 text-gray-700 mb-8">
+      Получите предварительную консультацию врача дистанционно.
+      Вы можете отправить фотографии, рентгеновские снимки
+      или результаты обследований и обсудить дальнейшие действия.
+    </p>
+
+    <a
+      href="https://wa.me/77051108473?text=Здравствуйте!%20Хочу%20получить%20онлайн-консультацию."
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-block bg-sky-700 hover:bg-sky-600 text-white px-8 py-4 rounded-xl font-bold shadow-lg transition"
+    >
+      Получить онлайн-консультацию
+    </a>
+
+  </div>
+</section>
             О враче
           </h2>
 
           <p className="text-lg leading-9 text-center text-gray-700">
 
-            Я стоматолог-хирург и ортопед.
+            Врач-стоматолог • Челюстно-лицевой хирург • Ортопед
 
             Более 20 лет помогаю пациентам сохранять здоровье зубов,
             восстанавливать функцию жевания и возвращать красивую улыбку.
@@ -163,11 +188,13 @@ export default function Home() {
 
               <ul className="space-y-3">
 
-                <li>✔ Удаление зубов</li>
+                <li>✔ Удаление зубов (простое, сложное)</li>
 
                 <li>✔ Удаление зубов мудрости</li>
 
-                <li>✔ Амбулаторные хирургические операции</li>
+                <li>✔ Иссечение уздечки верхней губы и языка</li>
+                <li>✔ Удаление радикулярной кисты</li>
+                <li>✔Вскрытие и дренирование абсцессов </li>
 
               </ul>
 
@@ -186,6 +213,13 @@ export default function Home() {
                 <li>✔ Лечение пульпита</li>
 
                 <li>✔ Лечение периодонтита</li>
+                <li>✔ Профессиональная гигиена полости рта</li> 
+                <li>✔ Художественная реставрация зубов</li>
+                 <li>✔  Герметизация фиссур</li>
+
+
+              
+
 
               </ul>
 
@@ -194,16 +228,19 @@ export default function Home() {
             <div className="bg-white rounded-2xl shadow-lg p-8">
 
               <h3 className="text-2xl font-bold mb-6 text-sky-700">
-                Реставрация зубов
+                Ортопедическая стоматология
               </h3>
 
               <ul className="space-y-3">
 
-                <li>✔ Художественная реставрация</li>
+                <li>✔  Металлокерамические коронки</li>
 
-                <li>✔ Восстановление формы зубов</li>
+                
 
-                <li>✔ Эстетическая коррекция улыбки</li>
+                <li>✔ Циркониевые коронки </li>
+                <li>✔ Частичные съемные протезы</li>
+                <li>✔ Полные съемные протезы</li>
+                <li>✔ Бюгельное протезирование</li>
 
               </ul>
 
@@ -214,8 +251,161 @@ export default function Home() {
         </div>
 
       </section>
+      {/* ===== СЕРТИФИКАТЫ ===== */}
 
-      {/* ===== ПРЕИМУЩЕСТВА ===== */}
+<section className="py-20 bg-white">
+<div className="max-w-6xl mx-auto px-6"></div>
+
+  <h2 className="text-4xl font-bold text-center mb-12">
+    Сертификаты и повышение квалификации
+  </h2>
+
+<div className="grid md:grid-cols-3 gap-8">
+  <a
+  href="/certifikate/ortokraniodontiya.jpg"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition"
+>
+  <img
+    src="/certifikate/ortokraniodontiya.jpg"
+    alt="Ортокраниодонтия"
+    className="w-full h-72 object-contain bg-gray-50"
+  />
+  <p className="p-4 text-center font-semibold">
+    Ортокраниодонтия. От старта до финиша
+  </p>
+</a>
+
+<a
+  href="/certifikate/implantology.jpg"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition"
+>
+  <img
+    src="/certifikate/implantology.jpg"
+    alt="Имплантология"
+    className="w-full h-72 object-contain bg-gray-50"
+  />
+  <p className="p-4 text-center font-semibold">
+    Имплантология от А до Я
+  </p>
+</a>
+
+<a
+  href="/certifikate/umc.jpg"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition"
+>
+  <img
+    src="/certifikate/umc.jpg"
+    alt="Обучение в UMC"
+    className="w-full h-72 object-contain bg-gray-50"
+  />
+  <p className="p-4 text-center font-semibold">
+    Реконструктивная хирургия с применением 3D-моделирования
+  </p>
+</a>
+
+  
+
+
+</div>
+</section>
+
+      {/* ===== ПОЛЕЗНЫЕ СТАТЬИ ===== */}
+
+<section id="articles" className="bg-gray-100 py-20">
+  <div className="max-w-6xl mx-auto px-6">
+
+    <h2 className="text-4xl font-bold text-center mb-14">
+      Полезные статьи
+    </h2>
+
+    <div className="grid md:grid-cols-3 gap-8">
+
+      <article className="bg-white rounded-2xl shadow-lg p-8">
+        <h3 className="text-2xl font-bold text-sky-700 mb-4">
+          Когда зуб можно сохранить, а когда необходимо удалить?
+        </h3>
+
+        <p className="text-gray-700 leading-7">
+          Современная стоматология стремится сохранить зуб, если это возможно.
+          Однако удаление может потребоваться при глубоком разрушении,
+          переломе корня, выраженной подвижности или хроническом воспалении.
+          Решение принимается после осмотра и рентгенологического исследования.
+        </p>
+      </article>
+
+      <article className="bg-white rounded-2xl shadow-lg p-8">
+        <h3 className="text-2xl font-bold text-sky-700 mb-4">
+          Почему нельзя откладывать лечение кариеса?
+        </h3>
+
+        <p className="text-gray-700 leading-7">
+          На ранней стадии кариес может не вызывать боли.
+          Без лечения он способен привести к пульпиту, периодонтиту,
+          разрушению зуба и необходимости более сложного вмешательства.
+        </p>
+      </article>
+
+      <article className="bg-white rounded-2xl shadow-lg p-8">
+        <h3 className="text-2xl font-bold text-sky-700 mb-4">
+          Профессиональная гигиена полости рта
+        </h3>
+
+        <p className="text-gray-700 leading-7">
+          Профессиональная гигиена помогает удалить мягкий и твердый зубной налет,
+          снизить риск кариеса и заболеваний десен,
+          а также сохранить здоровье полости рта.
+        </p>
+      </article>
+
+      <article className="bg-white rounded-2xl shadow-lg p-8">
+        <h3 className="text-2xl font-bold text-sky-700 mb-4">
+          Зубы мудрости: всегда ли их нужно удалять?
+        </h3>
+
+        <p className="text-gray-700 leading-7">
+          Удаление требуется не всегда.
+          Показаниями могут быть неправильное положение зуба,
+          воспаление десны, повреждение соседнего зуба
+          или повторяющиеся болевые ощущения.
+        </p>
+      </article>
+
+      <article className="bg-white rounded-2xl shadow-lg p-8">
+        <h3 className="text-2xl font-bold text-sky-700 mb-4">
+          Что такое периодонтит?
+        </h3>
+
+        <p className="text-gray-700 leading-7">
+          Периодонтит — это воспаление тканей вокруг корня зуба.
+          Оно может сопровождаться болью при накусывании,
+          отеком десны и образованием свища.
+          Своевременное лечение помогает сохранить зуб.
+        </p>
+      </article>
+
+      <article className="bg-white rounded-2xl shadow-lg p-8">
+        <h3 className="text-2xl font-bold text-sky-700 mb-4">
+          Как подготовиться к удалению зуба?
+        </h3>
+
+        <p className="text-gray-700 leading-7">
+          Перед удалением важно сообщить врачу о хронических заболеваниях,
+          аллергии и принимаемых лекарствах.
+          Также необходимо соблюдать рекомендации врача
+          до и после процедуры.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>{/* ===== ПРЕИМУЩЕСТВА ===== */}
 
       <section className="py-20">
 
