@@ -9,14 +9,34 @@ export default function BookingForm() {
   const [time, setTime] = useState("");
   const [problem, setProblem] = useState("");
 
-  const sendWhatsApp = () => {
-    const text =
-      `Здравствуйте! Хочу записаться на прием.%0A%0A` +
-      `👤 Имя: ${name}%0A` +
-      `📞 Телефон: ${phone}%0A` +
-      `📅 Дата: ${date}%0A` +
-      `🕒 Время: ${time}%0A` +
-      `📝 Жалобы: ${problem}`;
+  const sendWhatsApp = async () => {
+    try {
+      await fetch("/api/telegram", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          phone,
+          message: `Дата: ${date}
+Время: ${time}
+Жалобы: ${problem || "-"}`,
+        }),
+      });
+    } catch (error) {
+      console.error(error);
+    }
+
+    const text = encodeURIComponent(
+      `Здравствуйте! Хочу записаться на прием.
+
+👤 Имя: ${name}
+📞 Телефон: ${phone}
+📅 Дата: ${date}
+🕒 Время: ${time}
+📝 Жалобы: ${problem}`
+    );
 
     window.open(`https://wa.me/77051108473?text=${text}`, "_blank");
   };
