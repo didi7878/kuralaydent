@@ -1,3 +1,5 @@
+"use client";
+
 import BookingForm from "./BookingForm";
 
 export default function Home() {
@@ -402,7 +404,23 @@ export default function Home() {
 
           <p className="mb-3 text-xl">
             📞{" "}
-            <a href="tel:+77051108473" className="hover:underline">
+            <a
+  href="tel:+77051108473"
+  onClick={() => {
+    const gtag = (
+      window as typeof window & {
+        gtag?: (...args: unknown[]) => void;
+      }
+    ).gtag;
+
+    gtag?.("event", "conversion", {
+      send_to: "AW-18385370279/yV2WCISe2OMcEKf56b5E",
+      value: 1.0,
+      currency: "USD",
+    });
+  }}
+  className="hover:underline"
+>
               +7 705 110 84 73
             </a>
           </p>
