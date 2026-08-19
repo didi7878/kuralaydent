@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function BookingForm() {
   const [name, setName] = useState("");
@@ -8,87 +8,195 @@ export default function BookingForm() {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [problem, setProblem] = useState("");
+  const [website, setWebsite] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
+  const startedAt = useRef(Date.now());
 
   const sendWhatsApp = async () => {
+    if (isSubmitting) return;
+
+    const cleanName = name.trim();
+    const cleanPhone = phone.trim();
+    const cleanProblem = problem.trim();
+    const phoneDigits = cleanPhone.replace(/\D/g, "");
+
+    if (website) return;
+
+    if (
+      cleanName.length < 2 ||
+      phoneDigits.length < 10 ||
+      !date ||
+      !time ||
+      cleanProblem.length < 5
+    ) {
+      alert(
+        "Пожалуйста, заполните имя, телефон, дату, время и опишите, что вас беспокоит."
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSuccessMessage("");
+
     try {
-      await fetch("/api/telegram", {
+      const response = await fetch("/api/telegram", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name,
-          phone,
-          message: `Дата: ${date}
-Время: ${time}
-Жалобы: ${problem || "-"}`,
+          name: cleanName,
+          phone: cleanPhone,
+          date,
+          time,
+          problem: cleanProblem,
+          website,
+          startedAt: startedAt.current,
         }),
       });
-    } catch (error) {
-      console.error(error);
-    }
 
-    const text = encodeURIComponent(
-      `Здравствуйте! Хочу записаться на прием.
+      const result = (await response.json()) as {
+        success?: boolean;
+        error?: string;
+      };
 
-👤 Имя: ${name}
-📞 Телефон: ${phone}
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error || "Не удалось отправить обращение. Попробуйте ещё раз."
+        );
+      }
+
+      const text = encodeURIComponent(
+        `Здравствуйте! Хочу записаться на приём.
+
+👤 Имя: ${cleanName}
+📞 Телефон: ${cleanPhone}
 📅 Дата: ${date}
-🕒 Время: ${time}
-📝 Жалобы: ${problem}`
-    );
+🕐 Время: ${time}
+📝 Жалобы: ${cleanProblem}`
+      );
 
-    window.open(`https://wa.me/77051108473?text=${text}`, "_blank");
+      setSuccessMessage(
+        "Заявка отправлена. Сейчас откроется WhatsApp для подтверждения записи."
+      );
+
+      window.open(
+        `https://wa.me/77051108473?text=${text}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      setName("");
+      setPhone("");
+      setDate("");
+      setTime("");
+      setProblem("");
+      startedAt.current = Date.now();
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Не удалось отправить обращение. Попробуйте ещё раз.";
+
+      alert(message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl p-8 max-w-xl mx-auto">
-      <h2 className="text-3xl font-bold text-center text-sky-700 mb-6">
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        void sendWhatsApp();
+      }}
+      className="relative mx-auto max-w-xl rounded-2xl bg-white p-8 shadow-xl"
+    >
+      <h2 className="mb-6 text-center text-3xl font-bold text-sky-700">
         Онлайн-запись
       </h2>
 
+      <div
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-px w-px overflow-hidden"
+      >
+        <label htmlFor="website">Не заполняйте это поле</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+        />
+      </div>
+
       <input
-        className="w-full border rounded-lg p-3 mb-4"
+        className="mb-4 w-full rounded-lg border p-3"
+        type="text"
         placeholder="Ваше имя"
         value={name}
-        onChange={(e) => setName(e.target.value)}
+        onChange={(event) => setName(event.target.value)}
+        minLength={2}
+        maxLength={80}
+        autoComplete="name"
+        required
       />
 
       <input
-        className="w-full border rounded-lg p-3 mb-4"
+        className="mb-4 w-full rounded-lg border p-3"
+        type="tel"
         placeholder="Телефон"
         value={phone}
-        onChange={(e) => setPhone(e.target.value)}
+        onChange={(event) => setPhone(event.target.value)}
+        minLength={10}
+        maxLength={30}
+        autoComplete="tel"
+        required
       />
 
       <input
         type="date"
-        className="w-full border rounded-lg p-3 mb-4"
+        className="mb-4 w-full rounded-lg border p-3"
         value={date}
-        onChange={(e) => setDate(e.target.value)}
+        onChange={(event) => setDate(event.target.value)}
+        required
       />
 
       <input
         type="time"
-        className="w-full border rounded-lg p-3 mb-4"
+        className="mb-4 w-full rounded-lg border p-3"
         value={time}
-        onChange={(e) => setTime(e.target.value)}
+        onChange={(event) => setTime(event.target.value)}
+        required
       />
 
       <textarea
-        className="w-full border rounded-lg p-3 mb-4"
+        className="mb-4 w-full rounded-lg border p-3"
         rows={4}
         placeholder="Что вас беспокоит?"
         value={problem}
-        onChange={(e) => setProblem(e.target.value)}
+        onChange={(event) => setProblem(event.target.value)}
+        minLength={5}
+        maxLength={500}
+        required
       />
 
       <button
-        onClick={sendWhatsApp}
-        className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl"
+        type="submit"
+        disabled={isSubmitting}
+        className="w-full rounded-lg bg-green-500 p-3 font-semibold text-white hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        Записаться через WhatsApp
+        {isSubmitting ? "Отправка..." : "Записаться через WhatsApp"}
       </button>
-    </div>
+
+      {successMessage && (
+        <p className="mt-4 text-center text-sm font-medium text-green-700">
+          {successMessage}
+        </p>
+      )}
+    </form>
   );
 }
