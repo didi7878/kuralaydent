@@ -398,9 +398,7 @@ export default function Home() {
 
           <p className="mb-3 text-xl">📍 г. Астана</p>
 
-          <p className="mb-3 text-lg">
-            ул. Ш. Құдайбердіұлы, 44
-          </p>
+         
 
           <p className="mb-3 text-xl">
             📞{" "}
